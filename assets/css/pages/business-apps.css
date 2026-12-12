@@ -61,6 +61,8 @@
   border-radius: 50%;
   opacity: 0.78;
   filter: blur(48px);
+  will-change: transform;
+  animation: apps-drift 44s var(--ease-in-out) infinite alternate;
 }
 
 .apps__field--blue {
@@ -75,6 +77,8 @@
   width: 40rem;
   height: 40rem;
   background: radial-gradient(closest-side, rgb(var(--apps-magenta) / 0.38), transparent 72%);
+  animation-duration: 56s;
+  animation-delay: -22s;
 }
 
 .apps__field--lavender {
@@ -83,6 +87,8 @@
   width: 52rem;
   height: 52rem;
   background: radial-gradient(closest-side, rgb(var(--apps-lavender) / 0.7), transparent 72%);
+  animation-duration: 50s;
+  animation-delay: -10s;
 }
 
 /* The pointer light: a fixed disc the script positions with --mx/--my (pixels inside the
@@ -112,6 +118,21 @@
   filter: blur(12px) saturate(1.15);
   transform: translate3d(0, calc((0.5 - var(--apps-scroll)) * 7rem), 0);
   will-change: transform;
+}
+
+@keyframes apps-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(5rem, 3rem, 0) scale(1.08);
+  }
+}
+
+/* Off screen (business-apps.js / milk.js convention) the drift pauses. */
+.apps.is-offscreen .apps__field {
+  animation-play-state: paused;
 }
 
 /* ---- the content above the atmosphere -------------------------------------------- */
@@ -287,6 +308,10 @@
 
 /* ---- motion off: the composition stays, the movement stops ---------------------- */
 @media (prefers-reduced-motion: reduce) {
+  .apps__field {
+    animation: none;
+  }
+
   .apps__dragon {
     transform: none;
   }
@@ -294,6 +319,14 @@
   .apps__light {
     display: none;
   }
+}
+
+html[data-fx="off"] .apps__field {
+  animation: none;
+}
+
+html[data-fx="lite"] .apps__field {
+  animation-duration: 90s;
 }
 
 html[data-fx="off"] .apps__dragon {
@@ -311,6 +344,8 @@ html[data-fx="off"] .apps__light {
     width: 30rem;
     height: 30rem;
     filter: blur(32px);
+    animation: none; /* a still blur is rasterised once; drifting it would re-filter every frame */
+    will-change: auto;
   }
 
   .apps__dragon {

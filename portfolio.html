@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work: Cela, Goatstar, Ethos A.I, Ethos Empire | Light Astra</title>
-  <meta name="description" content="Selected work by Light Astra: websites and business apps for Cela Auto Sales and Goatstar Donuts, and websites for Ethos A.I and Ethos Empire.">
+  <title>Work: Cela Auto Sales, Ethos A.I, Ethos Empire | Light Astra</title>
+  <meta name="description" content="Selected work by Light Astra: Cela Auto Sales, a dealership website and business app; Ethos A.I, a local AI product site; Ethos Empire, a personal-growth site.">
   <link rel="canonical" href="https://www.lightastra.com/portfolio.html">
   <meta name="author" content="Duong Nguyen">
   <meta name="theme-color" content="#f6f2ea">
@@ -13,8 +13,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Light Astra">
-  <meta property="og:title" content="Work: Cela, Goatstar, Ethos A.I, Ethos Empire | Light Astra">
-  <meta property="og:description" content="Selected work by Light Astra: websites and business apps for Cela Auto Sales and Goatstar Donuts, and websites for Ethos A.I and Ethos Empire.">
+  <meta property="og:title" content="Work: Cela Auto Sales, Ethos A.I, Ethos Empire | Light Astra">
+  <meta property="og:description" content="Selected work by Light Astra: Cela Auto Sales, a dealership website and business app; Ethos A.I, a local AI product site; Ethos Empire, a personal-growth site.">
   <meta property="og:url" content="https://www.lightastra.com/portfolio.html">
   <meta property="og:image" content="https://www.lightastra.com/assets/images/branding/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
   <meta property="og:image:alt" content="Light Astra — Build • Secure • Automate. Websites and digital experiences built for people and businesses.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Work: Cela, Goatstar, Ethos A.I, Ethos Empire | Light Astra">
-  <meta name="twitter:description" content="Selected work by Light Astra: websites and business apps for Cela Auto Sales and Goatstar Donuts, and websites for Ethos A.I and Ethos Empire.">
+  <meta name="twitter:title" content="Work: Cela Auto Sales, Ethos A.I, Ethos Empire | Light Astra">
+  <meta name="twitter:description" content="Selected work by Light Astra: Cela Auto Sales, a dealership website and business app; Ethos A.I, a local AI product site; Ethos Empire, a personal-growth site.">
   <meta name="twitter:image" content="https://www.lightastra.com/assets/images/branding/og-image.jpg">
   <meta name="twitter:image:alt" content="Light Astra — Build • Secure • Automate. Websites and digital experiences built for people and businesses.">
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -48,8 +48,13 @@
   <link rel="modulepreload" href="assets/js/modules/preferences.js">
   <link rel="modulepreload" href="assets/js/modules/nav.js">
   <link rel="modulepreload" href="assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="assets/js/modules/milk.js">
   <link rel="modulepreload" href="assets/js/modules/depth.js">
-  <link rel="modulepreload" href="assets/js/modules/cinematic.js">
+  <link rel="modulepreload" href="assets/js/modules/business-apps.js">
+  <link rel="modulepreload" href="assets/js/modules/quote-record.js">
+  <link rel="modulepreload" href="assets/js/modules/contact-form.js">
+  <link rel="modulepreload" href="assets/js/modules/inquiry-message.js">
+  <link rel="modulepreload" href="assets/js/modules/support-message.js">
   <link rel="modulepreload" href="assets/js/modules/clipboard.js">
   <link rel="modulepreload" href="assets/js/modules/social.js">
   <script type="module" src="assets/js/main.js"></script>
@@ -61,8 +66,8 @@
       "@type": "CollectionPage",
       "@id": "https://www.lightastra.com/portfolio.html#webpage",
       "url": "https://www.lightastra.com/portfolio.html",
-      "name": "Work: Cela, Goatstar, Ethos A.I, Ethos Empire | Light Astra",
-      "description": "Selected work by Light Astra: websites and business apps for Cela Auto Sales and Goatstar Donuts, and websites for Ethos A.I and Ethos Empire.",
+      "name": "Work: Cela Auto Sales, Ethos A.I, Ethos Empire | Light Astra",
+      "description": "Selected work by Light Astra: Cela Auto Sales, a dealership website and business app; Ethos A.I, a local AI product site; Ethos Empire, a personal-growth site.",
       "inLanguage": "en-US",
       "isPartOf": { "@id": "https://www.lightastra.com/#website" },
       "about": { "@id": "https://www.lightastra.com/#business" },
@@ -92,16 +97,11 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "item": { "@type": "WebSite", "name": "Goatstar Donuts", "url": "https://goatstardonut.com/" }
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "item": { "@type": "WebSite", "name": "Ethos A.I", "url": "https://www.ethosai.dev/" }
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "item": { "@type": "WebSite", "name": "Ethos Empire", "url": "https://www.ethosempire.org/index.html" }
         }
       ]
@@ -150,7 +150,6 @@
         <ul class="site-nav__list" role="list">
           <li><a class="site-nav__link" href="./" data-nav="home">Home</a></li>
           <li><a class="site-nav__link" href="services.html" data-nav="services">Services</a></li>
-          <li><a class="site-nav__link" href="ads.html" data-nav="ads">Ads</a></li>
           <li><a class="site-nav__link" href="portfolio.html" data-nav="work" aria-current="page">Work</a></li>
           <li><a class="site-nav__link" href="about.html" data-nav="about">About</a></li>
           <li><a class="site-nav__link" href="pricing.html" data-nav="pricing">Pricing</a></li>
@@ -178,7 +177,7 @@
       <div class="container page-hero__inner">
         <div class="work-hero__copy">
           <p class="eyebrow enter"><span class="star-mark" aria-hidden="true"></span>Work</p>
-          <h1 class="page-hero__title words words--load" id="page-title"><span class="w w-1">Selected</span> <span class="w w-2">work</span></h1>
+          <h1 class="page-hero__title enter enter--2" id="page-title">Selected work</h1>
           <p class="page-hero__lead enter enter--3">Live websites I have built and refreshed. More will be added over time.</p>
         </div>
         <nav class="page-hero__aside work-index enter enter--4" aria-label="Projects on this page">
@@ -191,22 +190,15 @@
               </a>
             </li>
             <li>
-              <a class="work-index__link" href="#work-goatstar-donuts">
-                <span class="num">02</span>
-                <span>Goatstar Donuts</span>
-                <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-              </a>
-            </li>
-            <li>
               <a class="work-index__link" href="#work-ethos-ai">
-                <span class="num">03</span>
+                <span class="num">02</span>
                 <span>Ethos A.I</span>
                 <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
               </a>
             </li>
             <li>
               <a class="work-index__link" href="#work-ethos-empire">
-                <span class="num">04</span>
+                <span class="num">03</span>
                 <span>Ethos Empire</span>
                 <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
               </a>
@@ -218,8 +210,7 @@
     <section id="work-cela-auto-sales" class="section section--soft section--divided work" aria-labelledby="work-cela-auto-sales-title">
       <div class="container container--wide">
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <article class="project project--lit" data-reveal>
-          <div class="cinematic-image project__media" data-cine="push">
+        <article class="project" data-reveal>
           <div class="depth project__frame">
             <figure class="project__plate" data-depth="tilt">
               <img class="project__shot project__shot--desktop"
@@ -238,7 +229,6 @@
                    width="600" height="1299" decoding="async"
                    alt="The Cela Auto Sales home page on a phone">
             </figure>
-          </div>
           </div>
           <div class="project__body">
             <p class="num">Project 01</p>
@@ -269,65 +259,10 @@
         </article>
       </div>
     </section>
-    <section id="work-goatstar-donuts" class="section section--deep section--divided work" aria-labelledby="work-goatstar-donuts-title">
+    <section id="work-ethos-ai" class="section section--deep section--divided work" aria-labelledby="work-ethos-ai-title">
       <div class="container container--wide">
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <article class="project project--flip project--lit" data-reveal>
-          <div class="cinematic-image project__media" data-cine="focus">
-          <div class="depth project__frame">
-            <figure class="project__plate" data-depth="tilt">
-              <img class="project__shot project__shot--desktop"
-                   src="assets/images/projects/goatstar-donuts-desktop-800.webp"
-                   srcset="assets/images/projects/goatstar-donuts-desktop-800.webp 800w,
-                           assets/images/projects/goatstar-donuts-desktop-1200.webp 1200w,
-                           assets/images/projects/goatstar-donuts-desktop-1600.webp 1600w"
-                   sizes="(min-width: 1200px) 720px, (min-width: 600px) 52vw, 86vw"
-                   width="1600" height="1000" loading="lazy" decoding="async"
-                   alt="Home page of the Goatstar Donuts website">
-              <img class="project__shot project__shot--mobile"
-                   src="assets/images/projects/goatstar-donuts-mobile-300.webp"
-                   srcset="assets/images/projects/goatstar-donuts-mobile-300.webp 300w,
-                           assets/images/projects/goatstar-donuts-mobile-600.webp 600w"
-                   sizes="(min-width: 1200px) 172px, (min-width: 600px) 13vw, 21vw"
-                   width="600" height="1300" loading="lazy" decoding="async"
-                   alt="The Goatstar Donuts home page on a phone">
-            </figure>
-          </div>
-          </div>
-          <div class="project__body">
-            <p class="num">Project 02</p>
-            <div class="project__head">
-              <img class="project__mark"
-                   src="assets/images/projects/goatstar-donuts-mark-160.webp"
-                   srcset="assets/images/projects/goatstar-donuts-mark-160.webp 160w, assets/images/projects/goatstar-donuts-mark-192.webp 192w"
-                   sizes="56px" width="160" height="160" loading="lazy" decoding="async" alt="">
-              <h2 class="project__title" id="work-goatstar-donuts-title">Goatstar Donuts</h2>
-            </div>
-            <p class="work__desc">A custom digital solution designed for Goatstar Donuts, combining a modern customer-facing website with integrated business applications to simplify daily operations and improve workflow efficiency.</p>
-            <p class="project__work"><strong>My work:</strong> Designed and built the customer-facing website and the business applications for Goatstar Donuts, a donut shop in Meridian, Idaho.</p>
-            <ul class="tags" role="list">
-              <li>Custom business website</li>
-              <li>Mobile-responsive design</li>
-              <li>Business management dashboard</li>
-              <li>Staff application</li>
-              <li>Drive-through management system</li>
-              <li>Firebase backend integration</li>
-            </ul>
-            <p class="project__action">
-              <a class="btn" href="https://goatstardonut.com/" target="_blank" rel="noopener noreferrer">
-                <span>Visit Website<span class="visually-hidden">: Goatstar Donuts (opens in a new tab)</span></span>
-                <svg class="btn__icon btn__icon--out" aria-hidden="true" focusable="false"><use href="#i-arrow-out"/></svg>
-              </a>
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section id="work-ethos-ai" class="section section--soft section--divided work" aria-labelledby="work-ethos-ai-title">
-      <div class="container container--wide">
-        <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <article class="project project--lit" data-reveal>
-          <div class="cinematic-image project__media" data-cine="pull">
+        <article class="project project--flip" data-reveal>
           <div class="depth project__frame">
             <figure class="project__plate" data-depth="tilt">
               <img class="project__shot project__shot--desktop"
@@ -347,9 +282,8 @@
                    alt="The Ethos A.I home page on a phone">
             </figure>
           </div>
-          </div>
           <div class="project__body">
-            <p class="num">Project 03</p>
+            <p class="num">Project 02</p>
             <div class="project__head">
               <img class="project__mark"
                    src="assets/images/projects/ethos-ai-mark-160.webp"
@@ -375,11 +309,10 @@
         </article>
       </div>
     </section>
-    <section id="work-ethos-empire" class="section section--deep section--divided work" aria-labelledby="work-ethos-empire-title">
+    <section id="work-ethos-empire" class="section section--soft section--divided work" aria-labelledby="work-ethos-empire-title">
       <div class="container container--wide">
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <article class="project project--flip project--lit" data-reveal>
-          <div class="cinematic-image project__media" data-cine="focus">
+        <article class="project" data-reveal>
           <div class="depth project__frame">
             <figure class="project__plate" data-depth="tilt">
               <img class="project__shot project__shot--desktop"
@@ -399,9 +332,8 @@
                    alt="The Ethos Empire home page on a phone">
             </figure>
           </div>
-          </div>
           <div class="project__body">
-            <p class="num">Project 04</p>
+            <p class="num">Project 03</p>
             <div class="project__head">
               <img class="project__mark"
                    src="assets/images/projects/ethos-empire-mark-160.webp"
@@ -491,7 +423,6 @@
             <li><a href="build.html">Build</a></li>
             <li><a href="secure.html">Secure</a></li>
             <li><a href="automate.html">Automate</a></li>
-            <li><a href="ads.html">Light Astra Ads</a></li>
             <li><a href="services.html">All services</a></li>
           </ul>
         </nav>

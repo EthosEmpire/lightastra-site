@@ -54,7 +54,7 @@ export const siteConfig = {
    * Visual effects. Set enabled to false to switch every scripted effect off.
    * (The CSS side has its own switch: data-fx="on" | "lite" | "off" on the <html> element.)
    *   reveal      fade-in of blocks as they scroll into view (modules/reveal.js)
-   *   milk        the still milk light behind a hero (CSS; modules/cinematic.js marks it is-offscreen when its section leaves the screen)
+   *   milk        the drifting milk light behind a hero (CSS; modules/milk.js pauses it off screen)
    *   depth       the perspective tilt of the dragon jewel, project plates and the portrait (modules/depth.js)
    *   apps        the pointer light and dragon parallax of the Business Apps chapter on pricing.html (modules/business-apps.js)
    */

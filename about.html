@@ -48,8 +48,13 @@
   <link rel="modulepreload" href="assets/js/modules/preferences.js">
   <link rel="modulepreload" href="assets/js/modules/nav.js">
   <link rel="modulepreload" href="assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="assets/js/modules/milk.js">
   <link rel="modulepreload" href="assets/js/modules/depth.js">
-  <link rel="modulepreload" href="assets/js/modules/cinematic.js">
+  <link rel="modulepreload" href="assets/js/modules/business-apps.js">
+  <link rel="modulepreload" href="assets/js/modules/quote-record.js">
+  <link rel="modulepreload" href="assets/js/modules/contact-form.js">
+  <link rel="modulepreload" href="assets/js/modules/inquiry-message.js">
+  <link rel="modulepreload" href="assets/js/modules/support-message.js">
   <link rel="modulepreload" href="assets/js/modules/clipboard.js">
   <link rel="modulepreload" href="assets/js/modules/social.js">
   <script type="module" src="assets/js/main.js"></script>
@@ -122,7 +127,6 @@
         <ul class="site-nav__list" role="list">
           <li><a class="site-nav__link" href="./" data-nav="home">Home</a></li>
           <li><a class="site-nav__link" href="services.html" data-nav="services">Services</a></li>
-          <li><a class="site-nav__link" href="ads.html" data-nav="ads">Ads</a></li>
           <li><a class="site-nav__link" href="portfolio.html" data-nav="work">Work</a></li>
           <li><a class="site-nav__link" href="about.html" data-nav="about" aria-current="page">About</a></li>
           <li><a class="site-nav__link" href="pricing.html" data-nav="pricing">Pricing</a></li>
@@ -150,7 +154,7 @@
       <div class="container page-hero__inner">
         <div class="about-hero__copy">
           <p class="eyebrow enter"><span class="star-mark" aria-hidden="true"></span>About</p>
-          <h1 class="page-hero__title words words--load" id="page-title"><span class="w w-1">About</span> <span class="w w-2">Light</span> <span class="w w-3">Astra</span></h1>
+          <h1 class="page-hero__title enter enter--2" id="page-title">About Light Astra</h1>
           <p class="page-hero__lead enter enter--3">A small studio with one person accountable for the whole project.</p>
           <div class="actions enter enter--4">
             <a class="btn btn--lg" href="quote.html">
@@ -183,7 +187,7 @@
         <div class="split">
           <div class="split__aside">
             <p class="eyebrow" data-reveal>The reason</p>
-            <h2 class="section__title rule-draw words" id="about-why-title"><span class="w w-1">Why</span> <span class="w w-2">Light</span> <span class="w w-3">Astra</span> <span class="w w-4">exists</span></h2>
+            <h2 class="section__title" id="about-why-title" data-reveal data-reveal-delay="1">Why Light Astra exists</h2>
           </div>
           <div class="split__body flow about-why__body" data-reveal data-reveal-delay="2">
             <p class="lead">Good websites and digital tools should not be out of reach for individuals and small businesses — and they should be built by someone who also understands how to keep them secure and practical to run.</p>
@@ -207,7 +211,7 @@
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
         <div class="section__head">
           <p class="eyebrow" data-reveal>Approach</p>
-          <h2 class="section__title rule-draw words" id="about-how-title"><span class="w w-1">How</span> <span class="w w-2">I</span> <span class="w w-3">work</span></h2>
+          <h2 class="section__title" id="about-how-title" data-reveal data-reveal-delay="1">How I work</h2>
         </div>
         <ol class="grid grid--3 grid--ruled how-list" role="list">
           <li class="how" data-reveal>
@@ -249,7 +253,7 @@
         <div class="split">
           <div class="split__aside">
             <p class="eyebrow" data-reveal><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Where</p>
-            <h2 class="section__title rule-draw words" id="about-where-title"><span class="w w-1">Boise,</span> <span class="w w-2">Idaho</span> <span class="w w-3">area</span> <span class="w w-4">·</span> <span class="w w-5">Remote</span> <span class="w w-6">projects</span> <span class="w w-7">available</span></h2>
+            <h2 class="section__title" id="about-where-title" data-reveal data-reveal-delay="1">Boise, Idaho area · Remote projects available</h2>
           </div>
           <div class="split__body flow" data-reveal data-reveal-delay="2">
             <p class="lead">Everything from the first conversation to launch can be handled online.</p>
@@ -267,7 +271,7 @@
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
         <div class="about-founder">
           <div class="depth about-founder__media" data-reveal="scale">
-            <figure class="portrait portrait--lit light-sweep" data-depth="lift">
+            <figure class="portrait" data-depth="lift">
               <img class="portrait__img"
                    src="assets/images/founder/duong-nguyen-720.webp"
                    srcset="assets/images/founder/duong-nguyen-480.webp 480w,
@@ -281,7 +285,7 @@
           </div>
           <div class="about-founder__body flow">
             <p class="eyebrow" data-reveal>The founder</p>
-            <h2 class="section__title rule-draw words" id="about-founder-title"><span class="w w-1">Duong</span> <span class="w w-2">Nguyen</span></h2>
+            <h2 class="section__title" id="about-founder-title" data-reveal data-reveal-delay="1">Duong Nguyen</h2>
             <ul class="dotlist about-founder__role" role="list" data-reveal data-reveal-delay="1">
               <li>Founder of Light Astra</li>
               <li>Web Developer</li>
@@ -356,7 +360,6 @@
             <li><a href="build.html">Build</a></li>
             <li><a href="secure.html">Secure</a></li>
             <li><a href="automate.html">Automate</a></li>
-            <li><a href="ads.html">Light Astra Ads</a></li>
             <li><a href="services.html">All services</a></li>
           </ul>
         </nav>
