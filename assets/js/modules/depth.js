@@ -1,26 +1,12 @@
 /**
  * Light Astra — depth (the 2D→3D presentation of images)
  *
- * Project plates and the founder figure tilt a few degrees in perspective as they travel
- * through the viewport, drift a little against the scroll and grow by at most 2%; on a
- * device with a fine pointer that can hover, a plate also leans gently toward the pointer.
- * Purely decorative: nothing happens under prefers-reduced-motion, under <html data-fx="off">
- * or "lite" (lite means "no scripted motion", as for the atmosphere), or when
- * siteConfig.effects.depth is false. Without this module the plates simply stand still.
- *
- * Markup contract:
- *   [data-depth]            the element that moves; only its transform is ever written,
- *                           through element.style, so nothing shifts layout
- *   data-depth="tilt"       (default) rotateX/rotateY of a few degrees + lift + scale
- *   data-depth="lift"       lift and scale only, no rotation (for wide or text-heavy plates)
- *   .depth (the parent)     supplies `perspective` and the glow behind the plate (CSS, section 13)
- *   Never put data-depth and data-reveal on the same element: reveal.js animates the
- *   wrapper's transform, this module the plate's.
- *
- * Rules kept here: one requestAnimationFrame per scroll/pointer burst, an
- * IntersectionObserver so off-screen plates cost nothing, never more than MAX_TILT degrees
- * so screenshots stay readable, and transforms are measured from the untransformed wrapper so
- * the plate never chases its own movement.
+ * [data-depth] plates (project plates, the founder figure) tilt a few degrees in perspective as they travel through the viewport, drift a little
+ * against the scroll and grow by at most 2%; a fine pointer that can hover adds a gentle lean. Only transform is written. Nothing happens under
+ * reduced motion or data-fx other than "on", or when siteConfig.effects.depth is false.
+ *   [data-depth="tilt"] (default) rotateX/rotateY + lift + scale; [data-depth="lift"] lift and scale only; .depth (the parent) holds the
+ *   perspective (CSS). Never put data-depth and data-reveal on one element. One requestAnimationFrame per burst, IntersectionObserver so
+ *   off-screen plates cost nothing, never more than MAX_TILT degrees, measured from the untransformed wrapper.
  */
 import { effectsAllowed, effectsLevel, onMotionPreferenceChange } from './preferences.js';
 

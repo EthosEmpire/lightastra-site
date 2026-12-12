@@ -1,18 +1,10 @@
 /**
  * Light Astra — the Business Apps chapter's atmosphere (pricing.html)
  *
- * The chapter's colour fields drift in CSS (pages/business-apps.css); this module adds the
- * two things CSS cannot do alone and keeps them cheap:
- *   - a soft pointer light on desktop: --mx / --my (pixels inside the section, at most once
- *     per frame) move a fixed disc through a transform, and --apps-light switches it on while
- *     the pointer is inside (fine pointers only);
- *   - a slow parallax of the blurred emblem: --apps-scroll is the section's progress through
- *     the viewport (0 entering, 1 leaving), updated at most once per frame while visible.
- * Off screen the section carries "is-offscreen" so the keyframes pause (the milk.js
- * convention). Reduced motion, <html data-fx="off" | "lite"> and siteConfig.effects.apps
- * = false stop both effects; the stylesheet keeps the composition static and complete.
- *
- * Markup contract: section[data-apps] (the chapter) — nothing else is touched.
+ * The chapter's colour fields are still (pages/business-apps.css); this adds a soft pointer light on desktop (--mx / --my, at most once per frame,
+ * a transform; --apps-light on while the pointer is inside; fine pointers only) and a slow parallax of the blurred emblem (--apps-scroll: the
+ * section's progress through the viewport, once per frame while visible). Reduced motion, data-fx other than "on" and siteConfig.effects.apps =
+ * false stop both. Markup contract: section[data-apps] only.
  */
 import { effectsAllowed, effectsLevel, onMotionPreferenceChange } from './preferences.js';
 

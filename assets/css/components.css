@@ -1,7 +1,7 @@
 /* ==========================================================================
    Light Astra — components
    Everything reusable across pages: buttons, star marks and dividers, cards,
-   pillars, lists and chips, steps, project plates, the portrait, the jewel,
+   pillars, lists and chips, steps, project plates, the portrait,
    the closing band, forms and the status panel, notices, tables, FAQ.
    Static looks only: transitions, hover lifts and keyframes are in
    animations.css; breakpoint changes in responsive.css.
@@ -613,68 +613,6 @@
 
 .portrait__caption strong {
   color: #fff;
-}
-
-/* ---- the jewel: one dragon emblem with a warm halo (hero, about) ------------------------- */
-.jewel {
-  position: relative;
-  width: min(100%, 32rem);
-  margin-inline: auto;
-  aspect-ratio: 1;
-  transform-style: preserve-3d;
-}
-
-.jewel__halo,
-.jewel__ring,
-.jewel__square,
-.jewel__shadow {
-  position: absolute;
-  pointer-events: none;
-}
-
-.jewel__halo {
-  inset: 6%;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, var(--halo-warm), rgb(255 206 160 / 0.25) 55%, transparent 100%),
-    radial-gradient(closest-side at 62% 38%, var(--halo-cool), transparent 70%);
-  filter: blur(18px);
-  transform: translateZ(-60px);
-}
-
-.jewel__ring {
-  inset: 2%;
-  border-radius: 50%;
-  border: 1px solid var(--hairline);
-  transform: translateZ(-40px);
-}
-
-.jewel__square {
-  inset: 12%;
-  border: 1px solid var(--hairline);
-  transform: translateZ(-30px) rotate(8deg);
-}
-
-.jewel__shadow {
-  left: 18%;
-  right: 18%;
-  bottom: 2%;
-  height: 10%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(16 16 20 / 0.28), transparent);
-  filter: blur(6px);
-  transform: translateZ(-20px);
-}
-
-.jewel__float {
-  position: relative;
-  padding: 7%;
-}
-
-.jewel__img {
-  width: 100%;
-  height: auto;
-  transform: translateZ(30px);
 }
 
 /* ---- the closing band ------------------------------------------------------------------ */
@@ -1319,4 +1257,91 @@ html.js:not(.js-degraded) .form__part[data-mode-only]:not(.is-active) {
 
 .cta-band__alt a:hover {
   color: #fff;
+}
+
+/* The quiet note beside the Light Astra Ads sign-in buttons (home page block and ads page). */
+.ads-note {
+  margin-top: var(--space-4);
+  max-width: 46ch;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+/* A link inside the note (Create Account, Request a quote): the underline takes the text colour, not the pale hairline. */
+.ads-note a {
+  text-decoration-color: currentColor;
+}
+
+/* The thin technical grid behind a luminous hero or block: hairlines both ways, fading out. */
+.tech-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--tech-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tech-line) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(75% 85% at 70% 38%, #000, transparent 78%);
+  mask-image: radial-gradient(75% 85% at 70% 38%, #000, transparent 78%);
+}
+
+
+/* ---- V4: light on the work and on the portrait (shared by the home page, the Work page, About and Founder) ---------------------- */
+/* hover and keyboard focus: the plate takes a violet halo and one light pass; the pointer lean itself is depth.js (fine pointers, 2 degrees) */
+.project--lit .project__plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(104deg, transparent 38%, rgb(255 255 255 / 0.5) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+  opacity: 0;
+}
+
+.project--lit .project__plate {
+  transition: box-shadow var(--motion-reveal) var(--ease-standard), transform var(--dur-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project--lit:hover .project__plate,
+  .project--lit:focus-within .project__plate {
+    box-shadow: var(--shadow-plate), 0 0 0 1px rgb(116 78 228 / 0.28), 0 0 56px rgb(116 78 228 / 0.2);
+  }
+
+  .project--lit:hover .project__plate::after,
+  .project--lit:focus-within .project__plate::after {
+    animation: plate-sweep 1100ms var(--ease-glide) 1 both;
+  }
+}
+
+@keyframes plate-sweep {
+  from { background-position: 100% 0; opacity: 1; }
+  to { background-position: 0 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project--lit .project__plate::after {
+    animation: none !important;
+  }
+}
+
+html[data-fx="off"] .project--lit .project__plate::after {
+  animation: none;
+}
+
+/* a delicate lavender-to-white edge of light around a portrait */
+.portrait--lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 62%, rgb(116 78 228 / 0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
 }

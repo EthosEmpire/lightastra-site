@@ -38,6 +38,28 @@
   --halo-cool: rgb(150 140 236 / 0.28);
   --focus: #3b2cb5;
 
+  /* ---- the brand colour system (docs/brand-color-system.md) -------------------------------------------------
+     Sampled from the shipped artwork with qa/brand_colors.py: the black star and lockups carry no colour, the colour of the
+     brand is the chrome wordmark (blue -> violet -> magenta, warm glints) and the dragon emblem. Restrained: ivory and charcoal
+     carry the page, violet is the one accent, lavender and blue-violet are its light, champagne is an occasional highlight. */
+  --ivory: #fbf9f4;                  /* the brightest surface: hero wash, glass panels */
+  --white: #fff;
+  --charcoal: #1b1b22;               /* near-black type on glass (the page's --ink stays #101014) */
+  --violet: #744ee4;                 /* SAMPLED (wordmark, hue 255 family, 8.6% of its colour): logo violet. 4.8:1 on milk: graphics, large type, glows */
+  --violet-deep: #5847c9;            /* the text-safe violet (6:1 on milk): the same hue family, = --accent */
+  --blue-violet: #5857e0;            /* SAMPLED (wordmark, hue 240 family): the secondary technology glow, fine lines */
+  --lavender: #e2dafa;               /* the violet at 22% over white: supporting light, tints, plate fills */
+  --lavender-deep: #cfc4f6;          /* the violet at 32% over white: panel edges, chart bars */
+  --champagne: #ead7b0;              /* SAMPLED glints (#fbbe85 / #fce39c) held down onto ivory: the occasional highlight */
+  --silver: #cfc8bb;                 /* warm silver: thin rules and shadows of glass */
+  --glow-blue-violet: rgb(88 87 224 / 0.22);
+  --grid-line: rgb(116 78 228 / 0.1);          /* fine technical grid lines */
+  --glass-light: linear-gradient(155deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.5));   /* a light glass panel */
+  --glass-border: 1px solid rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 1px 2px rgb(16 16 20 / 0.05), 0 24px 48px -26px rgb(70 50 160 / 0.45);
+  --brand-gradient: linear-gradient(120deg, var(--blue-violet), var(--violet));
+  --brand-halo: 0 0 0 1px rgb(116 78 228 / 0.14), 0 0 36px rgb(116 78 228 / 0.22);
+
   /* ---- type -------------------------------------------------------------- */
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -109,6 +131,27 @@
   --dur-slow: 700ms;
   --dur-reveal: 1000ms;
   --drift: 1;                /* strength of decorative motion: 1 on, 0.5 lite, 0 off */
+
+  /* ---- the motion system (animations.css, modules/cinematic.js) -----------------------------
+     One vocabulary for every entrance: ENTER -> SETTLE -> HOLD -> EXIT. Things move once, ease out
+     and stay put; nothing bounces. Durations by role, easings by name. */
+  --motion-fast: 180ms;          /* interaction: hover, press, focus (150-220) */
+  --motion-reveal: 450ms;        /* a normal reveal (350-550) */
+  --motion-cinematic: 800ms;     /* a section or an image arriving (600-900) */
+  --motion-hero: 1600ms;         /* the one opening sequence of a page */
+  --motion-stagger: 90ms;        /* gap between sequenced children */
+  --motion-word: 62ms;           /* gap between the words of a heading as it arrives (V4) */
+  --motion-loop: 10s;            /* the home hero's ambient loop: every loop animation runs 10 s, or 5 s (an exact divisor), so the whole hero repeats seamlessly */
+  --ease-settle: cubic-bezier(0.16, 0.84, 0.3, 1);       /* fast start, long calm landing: entrances */
+  --ease-glide: cubic-bezier(0.45, 0.05, 0.25, 1);       /* even, unhurried: camera pushes, sweeps */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);         /* quiet utility: fades, colour */
+
+  /* ---- the luxury-technology layer: luminous gradients, glass, thin technical lines ----------- */
+  --glow-violet: rgb(116 78 228 / 0.3);
+  --glow-warm: rgb(255 200 150 / 0.5);
+  --glass-fill: linear-gradient(155deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+  --glass-edge: rgb(255 255 255 / 0.14);
+  --tech-line: rgb(16 16 20 / 0.12);
 }
 
 /* The site switch (<html data-fx>) and the visitor's preference scale decorative motion. */

@@ -87,3 +87,28 @@
     justify-self: end;
   }
 }
+
+/* ---- V4: the Work page's identity: the real captures arrive image to image ---------------------------------------------------------------
+   Each project's desktop capture arrives through its own cinematic variant (push, pull, focus: .cinematic-image), then its phone capture slides
+   up out of it; hover and focus give the plate a violet halo and one light pass (.project--lit, components.css). Authentic captures only. */
+.work .project__media {
+  overflow: visible;
+}
+
+.work .project__media.is-revealed .project__shot--mobile {
+  animation: shot-arrive 900ms var(--ease-settle) 700ms 1 backwards;
+}
+
+@keyframes shot-arrive {
+  from { opacity: 0; transform: translate3d(-18%, -6%, 0) scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work .project__media.is-revealed .project__shot--mobile {
+    animation: none;
+  }
+}
+
+html[data-fx="off"] .work .project__media.is-revealed .project__shot--mobile {
+  animation: none;
+}

@@ -42,22 +42,19 @@
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/pages/index.css">
+  <link rel="stylesheet" href="assets/css/pages/home-sections.css">
   <script src="assets/js/boot.js"></script>
   <link rel="modulepreload" href="assets/js/main.js">
   <link rel="modulepreload" href="assets/js/site-config.js">
   <link rel="modulepreload" href="assets/js/modules/preferences.js">
   <link rel="modulepreload" href="assets/js/modules/nav.js">
   <link rel="modulepreload" href="assets/js/modules/reveal.js">
-  <link rel="modulepreload" href="assets/js/modules/milk.js">
   <link rel="modulepreload" href="assets/js/modules/depth.js">
-  <link rel="modulepreload" href="assets/js/modules/business-apps.js">
-  <link rel="modulepreload" href="assets/js/modules/quote-record.js">
-  <link rel="modulepreload" href="assets/js/modules/contact-form.js">
-  <link rel="modulepreload" href="assets/js/modules/inquiry-message.js">
-  <link rel="modulepreload" href="assets/js/modules/support-message.js">
+  <link rel="modulepreload" href="assets/js/modules/cinematic.js">
   <link rel="modulepreload" href="assets/js/modules/clipboard.js">
   <link rel="modulepreload" href="assets/js/modules/social.js">
   <script type="module" src="assets/js/main.js"></script>
+  <link rel="modulepreload" href="assets/js/modules/stage.js">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -182,6 +179,7 @@
         <ul class="site-nav__list" role="list">
           <li><a class="site-nav__link" href="./" data-nav="home" aria-current="page">Home</a></li>
           <li><a class="site-nav__link" href="services.html" data-nav="services">Services</a></li>
+          <li><a class="site-nav__link" href="ads.html" data-nav="ads">Ads</a></li>
           <li><a class="site-nav__link" href="portfolio.html" data-nav="work">Work</a></li>
           <li><a class="site-nav__link" href="about.html" data-nav="about">About</a></li>
           <li><a class="site-nav__link" href="pricing.html" data-nav="pricing">Pricing</a></li>
@@ -200,153 +198,111 @@
   </header>
 <main id="main">
     <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="milk" aria-hidden="true" data-milk>
-        <div class="milk__field milk__field--a"></div>
-        <div class="milk__field milk__field--b"></div>
-        <div class="milk__field milk__field--c"></div>
+      <div class="hero-loop" aria-hidden="true" data-milk>
+        <span class="hero-loop__wash"></span>
+        <span class="hero-loop__wave hero-loop__wave--a"></span>
+        <span class="hero-loop__wave hero-loop__wave--b"></span>
+        <span class="hero-loop__beam"></span>
       </div>
       <div class="plan-grid" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow enter"><span class="star-mark" aria-hidden="true"></span>Build • Secure • Automate</p>
-          <h1 class="hero__title enter enter--2" id="hero-title">Websites and digital experiences built for people and businesses.</h1>
-          <p class="hero__lead enter enter--3">Founder-led web development by Duong Nguyen. Custom websites, web applications and redesigns for individuals, small businesses, companies and brands — built with care and a security-aware mindset.</p>
+          <p class="eyebrow enter"><span class="star-mark" aria-hidden="true"></span>Welcome to Light Astra</p>
+          <h1 class="hero__title words words--load" id="hero-title"><span class="w w-1">Custom</span> <span class="w w-2">websites</span> <span class="w w-3">and</span> <span class="w w-4">applications,</span> <span class="w w-5">built</span> <span class="w w-6">around</span> <span class="w w-7">your</span> <span class="w w-8 w--accent">business.</span></h1>
+          <p class="hero__lead enter enter--3">Founder-led by Duong Nguyen, with SEO, automation and practical business solutions.</p>
           <div class="hero__actions actions enter enter--4">
             <a class="btn btn--lg" href="quote.html">
-              <span>Get a Quote</span>
+              <span>Start a Project</span>
               <svg class="btn__icon btn__icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn--ghost btn--lg" href="portfolio.html">View Work</a>
+            <a class="btn btn--ghost btn--lg" href="portfolio.html">View Our Work</a>
           </div>
-          <p class="hero__reassure caption enter enter--5">Every project is quoted individually. Tell me about your goals and I'll reply with a clear proposal.</p>
         </div>
-        <div class="depth hero__jewel enter--jewel">
-          <div class="jewel" data-depth="tilt">
-            <span class="jewel__halo" aria-hidden="true"></span>
-            <span class="jewel__ring" aria-hidden="true"></span>
-            <span class="jewel__square" aria-hidden="true"></span>
-            <span class="jewel__shadow" aria-hidden="true"></span>
-            <div class="jewel__float">
-              <img class="jewel__img"
-                   src="assets/branding/dragon-640.webp"
-                   srcset="assets/branding/dragon-320.webp 320w,
-                           assets/branding/dragon-640.webp 640w,
-                           assets/branding/dragon-960.webp 960w"
-                   sizes="(min-width: 1200px) 460px, (min-width: 900px) 36vw, (min-width: 600px) 400px, 78vw"
-                   width="960" height="960" decoding="async" fetchpriority="high"
-                   alt="The Light Astra dragon emblem">
+        <div class="device-stage scene-play" aria-hidden="true" data-stage>
+          <span class="device-stage__glow parallax-layer" data-parallax="0.5"></span>
+          <span class="stage-shadow" data-counter></span>
+          <div class="stage-view">
+          <div class="stage-tilt" data-tilt>
+            <div class="stage-3d">
+              <span class="stage-panel stage-panel--back" data-step="1"></span>
+              <svg class="device-stage__paths" viewBox="0 0 1000 770" focusable="false">
+                <path class="lp lp--arc" data-step="7" pathLength="1" d="M120 40 C300 6 560 4 760 66 S930 118 940 170"/>
+                <path class="lp lp--link" data-step="6" pathLength="1" d="M640 300 C720 300 745 372 806 388"/>
+                <path class="lp lp--base" data-step="8" pathLength="1" d="M846 690 C770 748 560 744 372 716"/>
+              </svg>
+              <span class="device-stage__node device-stage__node--a" data-step="9"></span>
+              <span class="device-stage__node device-stage__node--b" data-step="9"></span>
+              <span class="device-stage__node device-stage__node--c" data-step="10"></span>
+              <div class="browser" data-step="1">
+                <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url"></span></div>
+                <div class="browser__body">
+                  <span class="browser__nav" data-step="2"><i class="browser__logo"></i><i></i><i></i><i></i><b></b></span>
+                  <span class="browser__hero">
+                    <span class="browser__copy" data-step="3"><i class="w-90"></i><i class="w-70"></i><i class="thin w-80"></i><i class="thin w-60"></i><span class="browser__btns"><b></b><b class="ghost"></b></span></span>
+                    <span class="browser__art" data-step="4"><span class="browser__star"></span></span>
+                  </span>
+                  <span class="browser__cards" data-step="5"><i></i><i></i><i></i></span>
+                </div>
+                <span class="browser__sheen" data-counter="0.6"></span>
+              </div>
+              <div class="phone" data-step="3">
+                <span class="phone__notch"></span>
+                <span class="phone__screen">
+                  <span class="phone__top"><i></i><b></b></span>
+                  <span class="phone__hero" data-step="5">
+                    <span class="phone__mark"><svg class="phone__ring" viewBox="0 0 48 48" focusable="false"><circle class="phone__ring-track" cx="24" cy="24" r="18"/><circle class="lp phone__ring-arc" data-step="6" pathLength="1" cx="24" cy="24" r="18"/></svg><i class="phone__star"></i></span>
+                    <span class="phone__lines"><i></i><i class="w-60"></i></span>
+                  </span>
+                  <span class="phone__rows" data-step="6"><i></i><i></i><i></i></span>
+                  <span class="phone__tabs"><i class="is-on"></i><i></i><i></i></span>
+                </span>
+              </div>
+              <span class="stage-card loop-float" data-step="7"><svg viewBox="0 0 120 56" focusable="false"><path class="stage-card__line" d="M4 44 C22 44 26 22 44 24 S66 40 82 18 S104 8 116 6"/><circle cx="116" cy="6" r="4"/></svg><i></i></span>
+              <span class="device-chip device-chip--site loop-float loop-float--b" data-step="8"><i></i>Website</span>
+              <span class="device-chip device-chip--app loop-float loop-float--c" data-step="9"><i></i>Application</span>
+              <span class="device-chip device-chip--seo loop-float" data-step="10"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>SEO</span>
+              <span class="loop-orb loop-orb--a"></span>
+              <span class="loop-orb loop-orb--b"></span>
+              <span class="loop-spark loop-spark--1"></span>
+              <span class="loop-spark loop-spark--2"></span>
+              <span class="loop-spark loop-spark--3"></span>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="container hero__strip enter enter--5">
-        <ul class="facts hero__facts" role="list" aria-label="How the work is built">
-          <li><span class="num">01</span>Custom HTML • CSS • JavaScript</li>
-          <li><span class="num">02</span>Responsive Design</li>
-          <li><span class="num">03</span>SEO Setup</li>
-          <li><span class="num">04</span>Security-Aware Development</li>
-        </ul>
-        <p class="hero__location caption">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
-          <span>Boise, Idaho area · Remote projects available</span>
-        </p>
-      </div>
-    </section>
-    <section id="what" class="section section--soft section--divided" aria-labelledby="what-title">
-      <span class="watermark watermark--tr" aria-hidden="true"></span>
-      <div class="container">
-        <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <div class="split">
-          <div class="split__aside">
-            <p class="eyebrow" data-reveal>What Light Astra is</p>
-            <h2 class="section__title" id="what-title" data-reveal data-reveal-delay="1">A small studio that builds websites and web applications people can rely on.</h2>
-          </div>
-          <div class="split__body flow" data-reveal data-reveal-delay="2">
-            <p class="lead">Light Astra is the web development studio of Duong Nguyen. I help individuals, small businesses, companies and brands with new websites, web applications, redesigns and the technical work around them — SEO setup, automation and secure configuration. You talk to the person who builds your site, from the first message to launch.</p>
-            <dl class="spec">
-              <div class="spec__row">
-                <dt class="spec__label">Studio</dt>
-                <dd class="spec__value">Light Astra — founder-led by Duong Nguyen</dd>
-              </div>
-              <div class="spec__row">
-                <dt class="spec__label">Based</dt>
-                <dd class="spec__value">Boise, Idaho area · Remote projects available</dd>
-              </div>
-              <div class="spec__row">
-                <dt class="spec__label">Focus</dt>
-                <dd class="spec__value">Websites and web applications first; security, infrastructure and automation support them</dd>
-              </div>
-              <div class="spec__row">
-                <dt class="spec__label">Approach</dt>
-                <dd class="spec__value">Custom HTML, CSS and JavaScript — lightweight, maintainable and yours to keep</dd>
-              </div>
-              <div class="spec__row">
-                <dt class="spec__label">Quotes</dt>
-                <dd class="spec__value">Every project is quoted individually after a short conversation</dd>
-              </div>
-            </dl>
-            <a class="link-arrow" href="about.html">
-              <span>About Light Astra</span>
-              <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-            </a>
           </div>
         </div>
       </div>
     </section>
-    <section id="pillars" class="section section--divided" aria-labelledby="pillars-title">
+    <section id="founder" class="section section--divided founder-home" aria-labelledby="founder-title">
       <div class="container">
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <div class="section__head section__head--split">
-          <div>
-            <p class="eyebrow" data-reveal><span class="star-mark" aria-hidden="true"></span>Build • Secure • Automate</p>
-            <h2 class="section__title" id="pillars-title" data-reveal data-reveal-delay="1">Three ways Light Astra helps people and businesses.</h2>
+        <div class="founder-teaser">
+          <div class="founder-teaser__media cinematic-image" data-cine="focus">
+            <div class="depth">
+              <figure class="portrait portrait--lit light-sweep" data-depth="lift">
+                <img class="portrait__img"
+                     src="assets/images/founder/duong-nguyen-720.webp"
+                     srcset="assets/images/founder/duong-nguyen-480.webp 480w,
+                             assets/images/founder/duong-nguyen-720.webp 720w,
+                             assets/images/founder/duong-nguyen-1080.webp 1080w"
+                     sizes="(min-width: 900px) 420px, (min-width: 600px) 42vw, 88vw"
+                     width="720" height="1280" loading="lazy" decoding="async"
+                     alt="Duong Nguyen, founder of Light Astra">
+                <figcaption class="portrait__caption"><strong>Duong Nguyen</strong> · Founder of Light Astra</figcaption>
+              </figure>
+            </div>
           </div>
-          <p class="section__lead" data-reveal data-reveal-delay="2">Web development comes first. Security awareness and automation are the technical depth behind every site — and each has its own page.</p>
-        </div>
-        <ul class="pillars" role="list">
-          <li class="pillar card--link" data-reveal>
-            <div class="pillar__head">
-              <span class="pillar__icon" aria-hidden="true"><svg class="icon icon--lg" focusable="false"><use href="#i-build"/></svg></span>
-              <span class="num">01</span>
+          <div class="founder-teaser__body flow">
+            <p class="eyebrow" data-reveal><span class="star-mark" aria-hidden="true"></span>Duong Nguyen</p>
+            <h2 class="section__title words" id="founder-title"><span class="w w-1">Meet</span> <span class="w w-2">the</span> <span class="w w-3">Founder</span></h2>
+            <p class="lead" data-reveal="blur" data-reveal-delay="3">I'm a web developer based in the Boise, Idaho area. My path into web development runs through IT support and cybersecurity.</p>
+            <p data-reveal="blur" data-reveal-delay="4">I hold a Bachelor of Applied Science in Cyber Operations Essentials from Boise State University, along with CompTIA A+ and Security+ certifications.</p>
+            <div class="actions" data-reveal data-reveal-delay="5">
+              <a class="btn" href="founder.html">
+                <span>Read the full story</span>
+                <svg class="btn__icon btn__icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+              </a>
             </div>
-            <h3 class="pillar__title"><a class="card__link" href="build.html">Build<span class="visually-hidden">: websites, web applications and redesigns</span></a></h3>
-            <p class="pillar__text">Custom websites, landing pages, redesigns and web applications, designed to look right on phones, tablets and desktops.</p>
-            <span class="link-arrow pillar__cta" aria-hidden="true">
-              <span>Explore Build</span>
-              <svg class="icon icon--arrow" focusable="false"><use href="#i-arrow"/></svg>
-            </span>
-          </li>
-          <li class="pillar card--link" data-reveal data-reveal-delay="1">
-            <div class="pillar__head">
-              <span class="pillar__icon" aria-hidden="true"><svg class="icon icon--lg" focusable="false"><use href="#i-secure"/></svg></span>
-              <span class="num">02</span>
-            </div>
-            <h3 class="pillar__title"><a class="card__link" href="secure.html">Secure<span class="visually-hidden">: security-aware development and configuration</span></a></h3>
-            <p class="pillar__text">Security-aware development and configuration, backed by formal cybersecurity training and years of IT support.</p>
-            <span class="link-arrow pillar__cta" aria-hidden="true">
-              <span>Explore Secure</span>
-              <svg class="icon icon--arrow" focusable="false"><use href="#i-arrow"/></svg>
-            </span>
-          </li>
-          <li class="pillar card--link" data-reveal data-reveal-delay="2">
-            <div class="pillar__head">
-              <span class="pillar__icon" aria-hidden="true"><svg class="icon icon--lg" focusable="false"><use href="#i-automate"/></svg></span>
-              <span class="num">03</span>
-            </div>
-            <h3 class="pillar__title"><a class="card__link" href="automate.html">Automate<span class="visually-hidden">: workflow automation and API integrations</span></a></h3>
-            <p class="pillar__text">API integrations and workflow automation, including n8n, that take repetitive tasks off your plate.</p>
-            <span class="link-arrow pillar__cta" aria-hidden="true">
-              <span>Explore Automate</span>
-              <svg class="icon icon--arrow" focusable="false"><use href="#i-arrow"/></svg>
-            </span>
-          </li>
-        </ul>
-        <div class="section__foot" data-reveal>
-          <a class="link-arrow" href="services.html">
-            <span>See every service</span>
-            <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-          </a>
-          <p class="caption">Not sure which one you need? Describe the problem and I'll suggest the simplest solution.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -356,51 +312,33 @@
         <div class="section__head section__head--split">
           <div>
             <p class="eyebrow" data-reveal>Selected work</p>
-            <h2 class="section__title" id="work-title" data-reveal data-reveal-delay="1">Projects I've worked on</h2>
+            <h2 class="section__title words" id="work-title"><span class="w w-1">Selected</span> <span class="w w-2">Projects</span></h2>
           </div>
-          <p class="section__lead" data-reveal data-reveal-delay="2">Live websites I have built and refreshed. More will be added over time.</p>
+          <p class="section__lead" data-reveal data-reveal-delay="3">Live websites I have built and refreshed.</p>
         </div>
         <div class="work-list">
-          <article class="project" data-reveal>
-            <div class="depth project__frame">
-              <figure class="project__plate" data-depth="tilt">
-                <img class="project__shot project__shot--desktop"
-                     src="assets/images/projects/cela-auto-sales-desktop-800.webp"
-                     srcset="assets/images/projects/cela-auto-sales-desktop-800.webp 800w,
-                             assets/images/projects/cela-auto-sales-desktop-1200.webp 1200w,
-                             assets/images/projects/cela-auto-sales-desktop-1600.webp 1600w"
-                     sizes="(min-width: 1200px) 640px, (min-width: 600px) 52vw, 86vw"
-                     width="1600" height="1000" loading="lazy" decoding="async"
-                     alt="Home page of the Cela Auto Sales website">
-                <img class="project__shot project__shot--mobile"
-                     src="assets/images/projects/cela-auto-sales-mobile-300.webp"
-                     srcset="assets/images/projects/cela-auto-sales-mobile-300.webp 300w,
-                             assets/images/projects/cela-auto-sales-mobile-600.webp 600w"
-                     sizes="(min-width: 1200px) 154px, (min-width: 600px) 13vw, 21vw"
-                     width="600" height="1299" loading="lazy" decoding="async"
-                     alt="The Cela Auto Sales home page on a phone">
-              </figure>
+          <article class="project project--home project--lit">
+            <div class="cinematic-image project__media" data-cine="push">
+              <div class="depth project__frame">
+                <figure class="project__plate" data-depth="tilt">
+                  <img class="project__shot project__shot--desktop"
+                       src="assets/images/projects/cela-auto-sales-desktop-800.webp"
+                       srcset="assets/images/projects/cela-auto-sales-desktop-800.webp 800w,
+                               assets/images/projects/cela-auto-sales-desktop-1200.webp 1200w,
+                               assets/images/projects/cela-auto-sales-desktop-1600.webp 1600w"
+                       sizes="(min-width: 1200px) 700px, (min-width: 600px) 56vw, 88vw"
+                       width="1600" height="1000" loading="lazy" decoding="async"
+                       alt="Home page of the Cela Auto Sales website">
+                </figure>
+              </div>
             </div>
             <div class="project__body">
-              <p class="num">Project 01</p>
-              <div class="project__head">
-                <img class="project__mark project__mark--wide"
-                     src="assets/images/projects/cela-auto-sales-mark-160.webp"
-                     srcset="assets/images/projects/cela-auto-sales-mark-160.webp 160w, assets/images/projects/cela-auto-sales-mark-320.webp 320w"
-                     sizes="85px" width="160" height="121" loading="lazy" decoding="async" alt="">
+              <p class="num" data-reveal>Project 01</p>
+              <div class="project__head" data-reveal data-reveal-delay="1">
                 <h3 class="project__title">Cela Auto Sales</h3>
               </div>
-              <p>Light Astra designed and built the public dealership website plus a private business application for inventory and dealership operations.</p>
-              <p class="project__work"><strong>My work:</strong> Designed, developed and deployed the public website and private business application for Cela Auto Sales, a used-vehicle dealership in Nampa, Idaho.</p>
-              <ul class="tags" role="list">
-                <li>Public vehicle inventory website</li>
-                <li>Private owner/staff application</li>
-                <li>Inventory management</li>
-                <li>Vehicle photo management</li>
-                <li>Secure owner access</li>
-                <li>Managed production system</li>
-              </ul>
-              <p class="project__action">
+              <p class="project__line" data-reveal data-reveal-delay="2">A public dealership website and a private business application.</p>
+              <p class="project__action" data-reveal data-reveal-delay="3">
                 <a class="btn btn--ghost" href="https://celaautosales.com/" target="_blank" rel="noopener noreferrer">
                   <span>Visit Website<span class="visually-hidden">: Cela Auto Sales (opens in a new tab)</span></span>
                   <svg class="btn__icon btn__icon--out" aria-hidden="true" focusable="false"><use href="#i-arrow-out"/></svg>
@@ -408,44 +346,57 @@
               </p>
             </div>
           </article>
-          <article class="project project--flip" data-reveal>
-            <div class="depth project__frame">
-              <figure class="project__plate" data-depth="tilt">
-                <img class="project__shot project__shot--desktop"
-                     src="assets/images/projects/ethos-ai-desktop-800.webp"
-                     srcset="assets/images/projects/ethos-ai-desktop-800.webp 800w,
-                             assets/images/projects/ethos-ai-desktop-1200.webp 1200w,
-                             assets/images/projects/ethos-ai-desktop-1600.webp 1600w"
-                     sizes="(min-width: 1200px) 640px, (min-width: 600px) 52vw, 86vw"
-                     width="1600" height="1000" loading="lazy" decoding="async"
-                     alt="Home page of the Ethos A.I website">
-                <img class="project__shot project__shot--mobile"
-                     src="assets/images/projects/ethos-ai-mobile-300.webp"
-                     srcset="assets/images/projects/ethos-ai-mobile-300.webp 300w,
-                             assets/images/projects/ethos-ai-mobile-600.webp 600w"
-                     sizes="(min-width: 1200px) 154px, (min-width: 600px) 13vw, 21vw"
-                     width="600" height="1299" loading="lazy" decoding="async"
-                     alt="The Ethos A.I home page on a phone">
-              </figure>
+          <article class="project project--home project--flip project--lit">
+            <div class="cinematic-image project__media" data-cine="pull">
+              <div class="depth project__frame">
+                <figure class="project__plate" data-depth="tilt">
+                  <img class="project__shot project__shot--desktop"
+                       src="assets/images/projects/goatstar-donuts-desktop-800.webp"
+                       srcset="assets/images/projects/goatstar-donuts-desktop-800.webp 800w,
+                               assets/images/projects/goatstar-donuts-desktop-1200.webp 1200w,
+                               assets/images/projects/goatstar-donuts-desktop-1600.webp 1600w"
+                       sizes="(min-width: 1200px) 700px, (min-width: 600px) 56vw, 88vw"
+                       width="1600" height="1000" loading="lazy" decoding="async"
+                       alt="Home page of the Goatstar Donuts website">
+                </figure>
+              </div>
             </div>
             <div class="project__body">
-              <p class="num">Project 02</p>
-              <div class="project__head">
-                <img class="project__mark"
-                     src="assets/images/projects/ethos-ai-mark-160.webp"
-                     srcset="assets/images/projects/ethos-ai-mark-160.webp 160w, assets/images/projects/ethos-ai-mark-320.webp 320w"
-                     sizes="56px" width="160" height="160" loading="lazy" decoding="async" alt="">
+              <p class="num" data-reveal>Project 02</p>
+              <div class="project__head" data-reveal data-reveal-delay="1">
+                <h3 class="project__title">Goatstar Donuts</h3>
+              </div>
+              <p class="project__line" data-reveal data-reveal-delay="2">A donut shop website with integrated business applications for daily operations.</p>
+              <p class="project__action" data-reveal data-reveal-delay="3">
+                <a class="btn btn--ghost" href="https://goatstardonut.com/" target="_blank" rel="noopener noreferrer">
+                  <span>Visit Website<span class="visually-hidden">: Goatstar Donuts (opens in a new tab)</span></span>
+                  <svg class="btn__icon btn__icon--out" aria-hidden="true" focusable="false"><use href="#i-arrow-out"/></svg>
+                </a>
+              </p>
+            </div>
+          </article>
+          <article class="project project--home project--lit">
+            <div class="cinematic-image project__media" data-cine="focus">
+              <div class="depth project__frame">
+                <figure class="project__plate" data-depth="tilt">
+                  <img class="project__shot project__shot--desktop"
+                       src="assets/images/projects/ethos-ai-desktop-800.webp"
+                       srcset="assets/images/projects/ethos-ai-desktop-800.webp 800w,
+                               assets/images/projects/ethos-ai-desktop-1200.webp 1200w,
+                               assets/images/projects/ethos-ai-desktop-1600.webp 1600w"
+                       sizes="(min-width: 1200px) 700px, (min-width: 600px) 56vw, 88vw"
+                       width="1600" height="1000" loading="lazy" decoding="async"
+                       alt="Home page of the Ethos A.I website">
+                </figure>
+              </div>
+            </div>
+            <div class="project__body">
+              <p class="num" data-reveal>Project 03</p>
+              <div class="project__head" data-reveal data-reveal-delay="1">
                 <h3 class="project__title">Ethos A.I</h3>
               </div>
-              <p>Product website introducing Ethos A.I, a local AI platform in development that is designed to run on hardware you control.</p>
-              <p class="project__work"><strong>My work:</strong> Website development and refresh work — responsive front end in HTML, CSS and JavaScript.</p>
-              <ul class="tags" role="list">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Responsive</li>
-              </ul>
-              <p class="project__action">
+              <p class="project__line" data-reveal data-reveal-delay="2">Product website for a local AI platform in development.</p>
+              <p class="project__action" data-reveal data-reveal-delay="3">
                 <a class="btn btn--ghost" href="https://www.ethosai.dev/" target="_blank" rel="noopener noreferrer">
                   <span>Visit Website<span class="visually-hidden">: Ethos A.I (opens in a new tab)</span></span>
                   <svg class="btn__icon btn__icon--out" aria-hidden="true" focusable="false"><use href="#i-arrow-out"/></svg>
@@ -453,44 +404,28 @@
               </p>
             </div>
           </article>
-          <article class="project" data-reveal>
-            <div class="depth project__frame">
-              <figure class="project__plate" data-depth="tilt">
-                <img class="project__shot project__shot--desktop"
-                     src="assets/images/projects/ethos-empire-desktop-800.webp"
-                     srcset="assets/images/projects/ethos-empire-desktop-800.webp 800w,
-                             assets/images/projects/ethos-empire-desktop-1200.webp 1200w,
-                             assets/images/projects/ethos-empire-desktop-1600.webp 1600w"
-                     sizes="(min-width: 1200px) 640px, (min-width: 600px) 52vw, 86vw"
-                     width="1600" height="1000" loading="lazy" decoding="async"
-                     alt="Home page of the Ethos Empire website">
-                <img class="project__shot project__shot--mobile"
-                     src="assets/images/projects/ethos-empire-mobile-300.webp"
-                     srcset="assets/images/projects/ethos-empire-mobile-300.webp 300w,
-                             assets/images/projects/ethos-empire-mobile-600.webp 600w"
-                     sizes="(min-width: 1200px) 154px, (min-width: 600px) 13vw, 21vw"
-                     width="600" height="1299" loading="lazy" decoding="async"
-                     alt="The Ethos Empire home page on a phone">
-              </figure>
+          <article class="project project--home project--flip project--lit">
+            <div class="cinematic-image project__media" data-cine="pull">
+              <div class="depth project__frame">
+                <figure class="project__plate" data-depth="tilt">
+                  <img class="project__shot project__shot--desktop"
+                       src="assets/images/projects/ethos-empire-desktop-800.webp"
+                       srcset="assets/images/projects/ethos-empire-desktop-800.webp 800w,
+                               assets/images/projects/ethos-empire-desktop-1200.webp 1200w,
+                               assets/images/projects/ethos-empire-desktop-1600.webp 1600w"
+                       sizes="(min-width: 1200px) 700px, (min-width: 600px) 56vw, 88vw"
+                       width="1600" height="1000" loading="lazy" decoding="async"
+                       alt="Home page of the Ethos Empire website">
+                </figure>
+              </div>
             </div>
             <div class="project__body">
-              <p class="num">Project 03</p>
-              <div class="project__head">
-                <img class="project__mark"
-                     src="assets/images/projects/ethos-empire-mark-160.webp"
-                     srcset="assets/images/projects/ethos-empire-mark-160.webp 160w, assets/images/projects/ethos-empire-mark-320.webp 320w"
-                     sizes="56px" width="160" height="160" loading="lazy" decoding="async" alt="">
+              <p class="num" data-reveal>Project 04</p>
+              <div class="project__head" data-reveal data-reveal-delay="1">
                 <h3 class="project__title">Ethos Empire</h3>
               </div>
-              <p>Website for Ethos Empire, a personal-growth platform offering free courses, ebooks and practical self-improvement guidance.</p>
-              <p class="project__work"><strong>My work:</strong> Website development and refresh work — responsive front end in HTML, CSS and JavaScript.</p>
-              <ul class="tags" role="list">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Responsive</li>
-              </ul>
-              <p class="project__action">
+              <p class="project__line" data-reveal data-reveal-delay="2">Website for a personal-growth platform with free courses and ebooks.</p>
+              <p class="project__action" data-reveal data-reveal-delay="3">
                 <a class="btn btn--ghost" href="https://www.ethosempire.org/index.html" target="_blank" rel="noopener noreferrer">
                   <span>Visit Website<span class="visually-hidden">: Ethos Empire (opens in a new tab)</span></span>
                   <svg class="btn__icon btn__icon--out" aria-hidden="true" focusable="false"><use href="#i-arrow-out"/></svg>
@@ -504,95 +439,107 @@
             <span>View all work</span>
             <svg class="btn__icon btn__icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
           </a>
-          <p class="caption">Want your project here? <a href="quote.html">Let's talk about it.</a></p>
         </div>
       </div>
     </section>
-    <section id="founder" class="section section--divided" aria-labelledby="founder-title">
-      <span class="watermark watermark--bl" aria-hidden="true"></span>
-      <div class="container">
-        <div class="rule rule--star section__rule" aria-hidden="true"></div>
-        <div class="founder-teaser">
-          <div class="depth founder-teaser__media" data-reveal="scale">
-            <figure class="portrait" data-depth="lift">
-              <img class="portrait__img"
-                   src="assets/images/founder/duong-nguyen-720.webp"
-                   srcset="assets/images/founder/duong-nguyen-480.webp 480w,
-                           assets/images/founder/duong-nguyen-720.webp 720w,
-                           assets/images/founder/duong-nguyen-1080.webp 1080w"
-                   sizes="(min-width: 900px) 420px, (min-width: 600px) 42vw, 88vw"
-                   width="720" height="1280" loading="lazy" decoding="async"
-                   alt="Duong Nguyen, founder of Light Astra">
-              <figcaption class="portrait__caption"><strong>Duong Nguyen</strong> · Founder of Light Astra</figcaption>
-            </figure>
-          </div>
-          <div class="founder-teaser__body flow">
-            <p class="eyebrow" data-reveal>About the founder</p>
-            <h2 class="section__title" id="founder-title" data-reveal data-reveal-delay="1">Hi, I'm Duong Nguyen, founder of Light Astra.</h2>
-            <ul class="tags founder-teaser__roles" role="list" data-reveal data-reveal-delay="1">
-              <li>Web Developer</li>
-              <li>Cybersecurity &amp; IT Professional</li>
-              <li>Infrastructure / Automation</li>
-              <li>Emerging Technology</li>
-            </ul>
-            <p class="lead" data-reveal data-reveal-delay="2">I'm a web developer based in the Boise, Idaho area. Light Astra is where I build websites and web applications for individuals, small businesses, companies and brands — locally and remotely.</p>
-            <p data-reveal data-reveal-delay="2">My path into web development runs through IT support and cybersecurity. I hold a Bachelor of Applied Science from Boise State University and CompTIA A+ and Security+ certifications, so when I build a website I'm thinking about more than how it looks: how it's configured, how it's maintained, and how to reduce common risks.</p>
-            <div class="actions" data-reveal data-reveal-delay="3">
-              <a class="btn" href="founder.html">
-                <span>Meet the founder</span>
-                <svg class="btn__icon btn__icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-              </a>
-              <a class="link-arrow" href="about.html">
-                <span>About Light Astra</span>
-                <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="process" class="section section--soft section--divided" aria-labelledby="process-title">
+    <section id="services" class="section section--soft section--divided" aria-labelledby="services-title">
       <div class="container">
         <div class="rule rule--star section__rule" aria-hidden="true"></div>
         <div class="section__head section__head--split">
           <div>
-            <p class="eyebrow" data-reveal>How it works</p>
-            <h2 class="section__title" id="process-title" data-reveal data-reveal-delay="1">A straightforward way to get a website you're proud of.</h2>
+            <p class="eyebrow" data-reveal><span class="star-mark" aria-hidden="true"></span>Build • Secure • Automate</p>
+            <h2 class="section__title" id="services-title" data-reveal data-reveal-delay="1">Services</h2>
           </div>
-          <p class="section__lead" data-reveal data-reveal-delay="2">No fixed packages and no pressure: every project is quoted individually, and you talk to the developer who builds your site from the first message to launch.</p>
+          <p class="section__lead" data-reveal data-reveal-delay="3">Websites, applications and the technical work behind them.</p>
         </div>
-        <ol class="steps" role="list">
-          <li class="step" data-reveal>
-            <span class="num step__num">01</span>
-            <h3 class="step__title">Tell me about your project</h3>
-            <p class="step__text">A few sentences are enough to start: your goals, what the site should do, and anything you already have.</p>
+        <ul class="svc-grid" role="list">
+          <li class="svc card--link scene">
+            <div class="svc__art svc__art--web" aria-hidden="true">
+              <span class="svc__win" data-step="1"><span class="svc__win-bar"><i></i><i></i><i></i></span><span class="svc__win-hero"><i></i><i class="short"></i><b></b></span><span class="svc__win-cards"><i></i><i></i><i></i></span></span>
+              <span class="svc__tag svc__tag--1" data-step="3">Design</span><span class="svc__tag svc__tag--2" data-step="4">Pages</span><span class="svc__tag svc__tag--3" data-step="5">Launch</span>
+            </div>
+            <h3 class="svc__title" data-step="5"><a class="card__link" href="build.html#build-websites">Custom Websites</a></h3>
+            <p class="svc__text" data-step="6">Hand-built with HTML, CSS and JavaScript: fast, responsive and yours to keep.</p>
+            <span class="link-arrow svc__cta" aria-hidden="true" data-step="7"><span>Explore websites</span><svg class="icon icon--arrow" focusable="false"><use href="#i-arrow"/></svg></span>
           </li>
-          <li class="step" data-reveal data-reveal-delay="1">
-            <span class="num step__num">02</span>
-            <h3 class="step__title">A short conversation</h3>
-            <p class="step__text">I read your request and reply by email. A short conversation clarifies what you need and what would be the simplest solution.</p>
+          <li class="svc card--link scene">
+            <div class="svc__art svc__art--app" aria-hidden="true">
+              <span class="svc__panel" data-step="1"><i></i><i class="short"></i><span class="svc__bars"><i></i><i></i><i></i><i></i></span></span>
+              <span class="svc__phone" data-step="3"><i></i><b></b><i class="short"></i></span>
+              <span class="svc__tag svc__tag--1" data-step="4">Dashboard</span><span class="svc__tag svc__tag--4" data-step="5">Mobile</span>
+            </div>
+            <h3 class="svc__title" data-step="5"><a class="card__link" href="build.html#build-applications">Custom Applications</a></h3>
+            <p class="svc__text" data-step="6">Web applications and business systems built around the way your company works.</p>
+            <span class="link-arrow svc__cta" aria-hidden="true" data-step="7"><span>Explore applications</span><svg class="icon icon--arrow" focusable="false"><use href="#i-arrow"/></svg></span>
           </li>
-          <li class="step" data-reveal data-reveal-delay="2">
-            <span class="num step__num">03</span>
-            <h3 class="step__title">A clear proposal</h3>
-            <p class="step__text">You receive a proposal with scope, quote and timeline estimate. Prices are in US dollars, and the quote you accept is what applies.</p>
+          <li class="svc card--link scene">
+            <div class="svc__art svc__art--auto" aria-hidden="true">
+              <span class="svc__node svc__node--1" data-step="1"></span><span class="svc__node svc__node--2" data-step="3"></span><span class="svc__node svc__node--3" data-step="5"></span>
+              <svg class="svc__path svc__path--graph" viewBox="0 0 200 120" focusable="false"><path class="lp" data-step="2" pathLength="1" d="M34 84 C60 84 70 40 100 40"/><path class="lp" data-step="4" pathLength="1" d="M100 40 C132 40 140 84 168 84"/><path class="lp" data-step="6" pathLength="1" d="M34 84 C80 112 120 112 168 84"/></svg>
+              <span class="svc__tag svc__tag--5" data-step="2">SEO</span><span class="svc__tag svc__tag--6" data-step="4">Automation</span><span class="svc__tag svc__tag--7" data-step="6">APIs</span>
+            </div>
+            <h3 class="svc__title" data-step="5"><a class="card__link" href="automate.html">SEO, Automation &amp; Digital Solutions</a></h3>
+            <p class="svc__text" data-step="6">SEO setup, workflow automation and API integrations that connect your tools.</p>
+            <a class="svc__also" href="build.html#build-seo" data-step="7">SEO and Google indexing preparation<svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <span class="link-arrow svc__cta" aria-hidden="true" data-step="8"><span>Explore automation</span><svg class="icon icon--arrow" focusable="false"><use href="#i-arrow"/></svg></span>
           </li>
-          <li class="step" data-reveal data-reveal-delay="3">
-            <span class="num step__num">04</span>
-            <h3 class="step__title">Build and launch</h3>
-            <p class="step__text">Once you accept the proposal the work begins, and you stay in direct contact with the person building your site until it launches.</p>
-          </li>
-        </ol>
+        </ul>
         <div class="section__foot" data-reveal>
-          <a class="btn" href="quote.html">
-            <span>Get a Quote</span>
-            <svg class="btn__icon btn__icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+          <p class="caption">Built with a security-aware mindset.</p>
+          <a class="link-arrow" href="secure.html">
+            <span>How I approach security</span>
+            <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
           </a>
-          <a class="link-arrow" href="pricing.html">
-            <span>How pricing works</span>
+          <a class="link-arrow" href="services.html">
+            <span>All services</span>
             <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
           </a>
         </div>
+      </div>
+    </section>
+    <section id="ads" class="section section--divided ads-block" aria-labelledby="ads-title">
+      <span class="ads-block__glow" aria-hidden="true"></span>
+      <div class="container">
+        <div class="rule rule--star section__rule" aria-hidden="true"></div>
+        <div class="ads-teaser">
+          <div class="ads-teaser__copy">
+            <p class="eyebrow" data-reveal><span class="star-mark" aria-hidden="true"></span>Light Astra Ads</p>
+            <h2 class="section__title words" id="ads-title"><span class="w w-1">Smarter</span> <span class="w w-2">advertising.</span> <span class="w w-3">Managed</span> <span class="w w-4">with</span> <span class="w w-5">AI.</span> <span class="w w-6">Controlled</span> <span class="w w-7">by</span> <span class="w w-8">you.</span></h2>
+            <p class="lead" data-reveal data-reveal-delay="3">AI-assisted Google Ads management: you keep your own account and approve every campaign.</p>
+            <div class="actions" data-reveal data-reveal-delay="4">
+              <a class="btn btn--lg" href="ads.html">
+                <span>Explore Light Astra Ads</span>
+                <svg class="btn__icon btn__icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="contact.html">Request Early Access</a>
+            </div>
+            <p class="ads-note" data-reveal data-reveal-delay="4"><span class="pill">Coming soon</span> Light Astra Ads is on its way and is not available yet. You can send a question through the Contact page.</p>
+          </div>
+        </div>
+        <figure class="ads-flow scene">
+          <div class="ads-flow__stage" aria-hidden="true">
+            <div class="ads-flow__node ads-flow__node--goal" data-step="1">
+              <span class="ads-flow__art"><i class="is-on">Inquiries</i><i>Visits</i></span>
+              <span class="ads-flow__label">Your goal</span>
+            </div>
+            <span class="ads-flow__link" data-step="2"></span>
+            <div class="ads-flow__node ads-flow__node--ai" data-step="3">
+              <span class="ads-flow__art"><b class="ads-flow__star"></b><i class="w-70"></i><i class="w-50"></i></span>
+              <span class="ads-flow__label">AI-assisted preparation</span>
+            </div>
+            <span class="ads-flow__link" data-step="4"></span>
+            <div class="ads-flow__node ads-flow__node--account" data-step="5">
+              <span class="ads-flow__art"><em></em><i class="w-80"></i><i class="w-60"></i><i class="w-70"></i></span>
+              <span class="ads-flow__label">Your Google Ads account</span>
+            </div>
+            <span class="ads-flow__link" data-step="6"></span>
+            <div class="ads-flow__node ads-flow__node--results" data-step="7">
+              <span class="ads-flow__art"><span class="ads-flow__bars"><i></i><i></i><i></i><i></i></span><span class="ads-flow__pills"><i>Approve</i><i>Pause</i></span></span>
+              <span class="ads-flow__label">Results and control</span>
+            </div>
+          </div>
+          <figcaption class="ads-flow__cap">Example — not real data.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="cta-band theme-ink" aria-labelledby="cta-band-title">
@@ -651,6 +598,7 @@
             <li><a href="build.html">Build</a></li>
             <li><a href="secure.html">Secure</a></li>
             <li><a href="automate.html">Automate</a></li>
+            <li><a href="ads.html">Light Astra Ads</a></li>
             <li><a href="services.html">All services</a></li>
           </ul>
         </nav>

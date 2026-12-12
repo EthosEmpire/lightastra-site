@@ -148,6 +148,34 @@
   min-height: var(--target);
 }
 
+/* The desktop Customer Login: a quiet text link beside Get a Quote (hidden on phones, where the menu sheet has it). */
+.site-header__login {
+  display: none;
+  grid-area: login;
+  align-self: center;
+  margin-left: var(--space-2);
+  line-height: var(--target);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__login:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.site-header__login-prefix {
+  display: none;
+}
+
+.site-nav__link {
+  white-space: nowrap;
+}
+
 .site-header__cta-prefix {
   display: none;
 }
@@ -253,6 +281,10 @@ html:not(.js) .menu-toggle {
 
 .site-nav__foot {
   display: none;
+}
+
+.site-nav__login {
+  margin-top: var(--space-3);
 }
 
 .site-nav__meta {

@@ -1,26 +1,12 @@
 /**
  * Light Astra — header and navigation (every page)
  *
- * - Menu: a disclosure button that shows and hides the navigation on phones and tablets.
- *   It closes on Escape (focus returns to the button), when any link in the header is
- *   chosen, on a click outside, when keyboard focus leaves the header, and when the
- *   layout switches to the desktop row. On phones (below 600px) the open sheet is an
- *   opaque full-screen layer, so <main> and <footer> are inert while it is open: Tab,
- *   pointer and screen-reader reading stay inside the sheet.
- * - Header state: adds .is-scrolled once the page has moved away from the top.
- * - Current page: the composer (scripts/build_pages.py) writes aria-current="page" on the
- *   current page's link at build time; this module never touches it.
- * - Current section (optional): when a page's navigation also contains in-page links
- *   (<a href="#id"> inside [data-nav]), the link of the section being read gets
- *   aria-current="true" while scrolling. Pages without in-page links skip this entirely.
- *
- * Markup contract (site/layout.html):
- *   [data-header]      the <header>
- *   [data-nav-toggle]  the menu <button> (aria-expanded, aria-controls)
- *   [data-nav]         the <nav>; page links are plain <a href="page.html"> (page-relative), section links <a href="#id">
- *   main, footer       the page behind the sheet; carry the inert attribute while it is open
- *
- * Without JavaScript the navigation is simply always visible (see boot.js).
+ * - Menu: a disclosure button for phones and tablets. Closes on Escape (focus returns to the button), on any header link, on a click outside, when
+ *   keyboard focus leaves the header and when the layout switches to the desktop row. Below 600px the open sheet is opaque and full screen, so
+ *   <main> and <footer> are inert while it is open.
+ * - Header state: .is-scrolled once the page has moved. Current page: written at build time (aria-current), never touched here.
+ * - Current section: navigation links of the form <a href="#id"> inside [data-nav] get aria-current="true" while their section is read.
+ * Markup: [data-header], [data-nav-toggle] (aria-expanded, aria-controls), [data-nav]. Without JavaScript the navigation is always visible (boot.js).
  */
 
 export function initNav() {

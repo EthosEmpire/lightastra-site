@@ -1,6 +1,6 @@
 /* ==========================================================================
    Light Astra — animations
-   Reveal on scroll, the milk light, the jewel's float, depth (2D → 3D),
+   Reveal on scroll, the milk light, depth (2D → 3D),
    hover lifts and micro-interactions. Restrained by design. Everything here
    stops under prefers-reduced-motion and <html data-fx="off">, and nothing
    is ever hidden by motion: a reveal that never runs still shows its content.
@@ -141,70 +141,7 @@
   }
 }
 
-/* ---- the milk light: three fields drifting very slowly ------------------------------ */
-.milk__field--a {
-  animation: drift-a 26s var(--ease-in-out) infinite alternate;
-}
-
-.milk__field--b {
-  animation: drift-b 32s var(--ease-in-out) infinite alternate;
-}
-
-.milk__field--c {
-  animation: drift-c 38s var(--ease-in-out) infinite alternate;
-}
-
-@keyframes drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(6%, 8%, 0) scale(1.08); }
-}
-
-@keyframes drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-8%, 6%, 0) scale(1.06); }
-}
-
-@keyframes drift-c {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(8%, -6%, 0); }
-}
-
-/* Paused while its section is off screen (milk.js adds the class) and under "lite" halved. */
-.is-offscreen .milk__field {
-  animation-play-state: paused;
-}
-
-html[data-fx="lite"] .milk__field {
-  animation-duration: 60s;
-}
-
-/* ---- the jewel: floats, and its halo breathes ---------------------------------------- */
-.jewel__float {
-  animation: float 7s var(--ease-in-out) infinite alternate;
-}
-
-.jewel__halo {
-  animation: breathe 9s var(--ease-in-out) infinite alternate;
-}
-
-.jewel__ring {
-  animation: ring-turn 90s linear infinite;
-}
-
-@keyframes float {
-  from { transform: translate3d(0, -0.6%, 0) rotate(-0.4deg); }
-  to { transform: translate3d(0, 1.4%, 0) rotate(0.4deg); }
-}
-
-@keyframes breathe {
-  from { opacity: 0.8; transform: translateZ(-60px) scale(0.98); }
-  to { opacity: 1; transform: translateZ(-60px) scale(1.05); }
-}
-
-@keyframes ring-turn {
-  from { transform: translateZ(-40px) rotate(0deg); }
-  to { transform: translateZ(-40px) rotate(360deg); }
-}
+/* ---- the milk light: three soft fields behind an inner-page hero. Still: the only continuous animation of the site is the home hero's loop (pages/index.css) ---- */
 
 /* ---- depth: the perspective stage depth.js works in ---------------------------------- */
 .depth {
@@ -217,14 +154,453 @@ html[data-fx="lite"] .milk__field {
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
-/* ---- the star twinkle: a divider's star, an eyebrow's mark ------------------------------ */
-.twinkle {
-  animation: twinkle 4.5s var(--ease-in-out) infinite alternate;
+/* ==========================================================================
+   The motion system
+   ENTER -> SETTLE -> HOLD -> EXIT. Every entrance below plays once, eases out and
+   stays where it landed; only the home hero's ambient loop runs on (paused
+   off screen by cinematic.js, never under reduced motion). Timing and easing come from
+   tokens.css (--motion-*, --ease-settle/-glide/-standard). The base style of every
+   class is its SETTLED state: the pending/from state exists only while reveal.js
+   holds an element that is still below the fold, so without scripts, with reduced
+   motion, in print and for search engines every element is simply there.
+
+     .reveal             fade + small rise            (transition, --motion-reveal)
+     .reveal-scale       fade + scale up from 0.97    (transition, --motion-cinematic)
+     .cinematic-image    an image arriving; variant by data-cine: push | pull | mask | focus | scale | dissolve
+                         (the children are the media layers; --cine-ms overrides the duration)
+     .parallax-layer     depth by scroll: data-parallax="-1..1" (cinematic.js; transform only, on screen only)
+     .light-sweep        one masked gradient pass, once, when revealed (or on load with .light-sweep--load)
+     .stagger-group      children arrive in sequence (--i from :nth-child, --motion-stagger apart)
+     .dashboard-reveal   layered cards arrive in sequence (the demo dashboard; children carry data-layer)
+   ========================================================================== */
+
+.reveal {
+  transition: opacity var(--motion-reveal) var(--ease-settle), transform var(--motion-cinematic) var(--ease-settle);
 }
 
-@keyframes twinkle {
-  from { opacity: 0.55; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1.08); }
+.reveal-scale {
+  transition: opacity var(--motion-cinematic) var(--ease-settle), transform var(--motion-cinematic) var(--ease-settle);
+}
+
+.reveal-scale.reveal-pending {
+  transform: scale(0.97) translateY(0.5rem);
+}
+
+/* A group or an image wrapper is never hidden itself: its children or its media carry the pending state. */
+.stagger-group.reveal-pending,
+.dashboard-reveal.reveal-pending,
+.cinematic-image.reveal-pending,
+.light-sweep.reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- sequenced children ---------------------------------------------------------------- */
+.stagger-group > :nth-child(1), .dashboard-reveal [data-layer="1"] { --i: 0; }
+.stagger-group > :nth-child(2), .dashboard-reveal [data-layer="2"] { --i: 1; }
+.stagger-group > :nth-child(3), .dashboard-reveal [data-layer="3"] { --i: 2; }
+.stagger-group > :nth-child(4), .dashboard-reveal [data-layer="4"] { --i: 3; }
+.stagger-group > :nth-child(5), .dashboard-reveal [data-layer="5"] { --i: 4; }
+.stagger-group > :nth-child(6), .dashboard-reveal [data-layer="6"] { --i: 5; }
+.stagger-group > :nth-child(n+7) { --i: 6; }
+
+.stagger-group.reveal-pending > *,
+.dashboard-reveal.reveal-pending [data-layer] {
+  opacity: 0;
+}
+
+/* Played once when reveal.js lifts the pending state; the "backwards" fill holds the first frame
+   through the delay and hands back to the plain style afterwards (so hover transforms stay quick). */
+.stagger-group.is-revealed > * {
+  animation: rise var(--motion-cinematic) var(--ease-settle) calc(var(--i, 0) * var(--motion-stagger)) 1 backwards;
+}
+
+.dashboard-reveal.is-revealed [data-layer] {
+  animation: layer-in var(--motion-cinematic) var(--ease-settle) calc(var(--i, 0) * 240ms) 1 backwards;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+@keyframes layer-in {
+  from { opacity: 0; transform: translateY(1.75rem) scale(0.975); }
+}
+
+/* ---- cinematic images -------------------------------------------------------------------- */
+.cinematic-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.cinematic-image > * {
+  transition:
+    transform var(--cine-ms, var(--motion-hero)) var(--ease-glide),
+    opacity var(--cine-ms, var(--motion-hero)) var(--ease-settle),
+    filter var(--cine-ms, var(--motion-hero)) var(--ease-settle);
+}
+
+.cinematic-image.reveal-pending > * { opacity: 0; }
+.cinematic-image[data-cine="push"].reveal-pending > * { transform: scale(0.92); }
+.cinematic-image[data-cine="pull"].reveal-pending > * { transform: scale(1.14); }
+.cinematic-image[data-cine="scale"].reveal-pending > * { transform: scale(0.88); }
+.cinematic-image[data-cine="focus"].reveal-pending > * { transform: scale(1.04); filter: blur(14px); }
+
+/* The masked reveal wipes each media layer open from the left edge. The wipe sits on the layers, not on the wrapper:
+   a wrapper clipped to nothing would never count as visible to the observer that lifts the pending state. */
+.cinematic-image[data-cine="mask"] > * {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--cine-ms, var(--motion-hero)) var(--ease-glide);
+}
+
+.cinematic-image[data-cine="mask"] > :nth-child(2) { transition-delay: 250ms; }
+.cinematic-image[data-cine="mask"].reveal-pending > * { opacity: 1; clip-path: inset(0 100% 0 0); }
+
+/* Cross-dissolve: the second layer fades in over the first, which then stays underneath. */
+.cinematic-image[data-cine="dissolve"] > :nth-child(2) { transition-delay: 500ms; }
+.cinematic-image[data-cine="dissolve"].reveal-pending > :nth-child(1) { opacity: 1; }
+
+/* ---- animated typography (V4): words, not letters --------------------------------------------------------------
+   A heading marked data-split in a page source is split into words at BUILD time (scripts/build_pages.py): the real text, in its
+   real order, one <span class="w w-N"> per word with the spaces left between them (no role, no aria, still one heading). Each
+   word arrives once with opacity and a slight rise, in sequence (--motion-word apart); one soft light passes through the
+   accent word (<em> in the source, .w--accent) and it settles in the brand violet. Hero headings play on page load
+   (.words--load); the others when reveal.js lifts their pending state (.is-revealed). Paragraphs are never split or animated this
+   way. The base style is the settled one: without scripts, with reduced motion, in print and in a search index it is plain text. */
+.words .w {
+  display: inline-block;
+}
+
+.w-1 { --wi: 0; }
+.w-2 { --wi: 1; }
+.w-3 { --wi: 2; }
+.w-4 { --wi: 3; }
+.w-5 { --wi: 4; }
+.w-6 { --wi: 5; }
+.w-7 { --wi: 6; }
+.w-8 { --wi: 7; }
+.w-9 { --wi: 8; }
+.w-10 { --wi: 9; }
+.w-11 { --wi: 10; }
+.w-12 { --wi: 11; }
+.w-13 { --wi: 12; }
+.w-14 { --wi: 13; }
+.w-15 { --wi: 14; }
+.w-16 { --wi: 15; }
+
+.w--accent {
+  color: var(--accent);
+}
+
+/* the heading itself is never hidden: its words carry the pending state */
+.words.reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+
+.words.reveal-pending .w {
+  opacity: 0;
+}
+
+.words--load .w,
+.words.is-revealed .w {
+  animation: word-in var(--motion-cinematic) var(--ease-settle) calc(var(--word-from, 60ms) + var(--wi, 0) * var(--motion-word)) 1 backwards;
+}
+
+.words--load {
+  --word-from: 160ms;
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translate3d(0, 0.42em, 0); }
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .w--accent {
+    background:
+      linear-gradient(104deg, transparent 36%, rgb(226 218 250 / 0.95) 50%, transparent 64%) 0 0 / 300% 100% no-repeat,
+      linear-gradient(var(--accent), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .words--load .w--accent,
+  .words.is-revealed .w--accent {
+    animation:
+      word-in var(--motion-cinematic) var(--ease-settle) calc(var(--word-from, 60ms) + var(--wi, 0) * var(--motion-word)) 1 backwards,
+      accent-sweep 1500ms var(--ease-glide) calc(var(--word-from, 60ms) + var(--wi, 0) * var(--motion-word) + 420ms) 1 backwards;
+  }
+}
+
+@keyframes accent-sweep {
+  from { background-position: 100% 0, 0 0; }
+}
+
+@media (forced-colors: active), print {
+  .w--accent {
+    background: none;
+    -webkit-text-fill-color: currentcolor;
+    color: inherit;
+  }
+}
+
+/* a thin gold rule that draws under a heading once when it arrives (editorial pages: About, Founder) */
+.rule-draw::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin-top: 0.9rem;
+  background: var(--gold);
+  transform-origin: 0 50%;
+}
+
+.rule-draw.is-revealed::after {
+  animation: rule-draw 900ms var(--ease-glide) 450ms 1 backwards;
+}
+
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+}
+
+/* ---- the one-shot light sweep ------------------------------------------------------------ */
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -10% -30%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(104deg, transparent 40%, rgb(255 255 255 / 0.5) 50%, transparent 60%);
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.light-sweep.is-revealed::after,
+.light-sweep--load::after {
+  animation: light-sweep var(--motion-hero) var(--ease-glide) var(--sweep-delay, 350ms) 1 both;
+}
+
+@keyframes light-sweep {
+  0% { opacity: 0; transform: translateX(-100%); }
+  20%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+/* ---- scenes and light paths: an illustration assembles once, then holds ---------------------------------
+   .scene       a scroll-triggered one-shot (reveal.js lifts .reveal-pending when it arrives, then adds .is-revealed)
+   .scene-play  the same sequence on page load (the hero), CSS only
+   [data-step]  a part of the scene; its number (1-10) sets when it arrives (--d); a step may contain steps
+   .lp          an SVG light path (pathLength="1"): drawn once with stroke-dashoffset, settled = fully drawn
+   Phones play the steps one after another (no overlap) instead of together. The base style is the settled state. */
+[data-step="1"] { --n: 0; }
+[data-step="2"] { --n: 1; }
+[data-step="3"] { --n: 2; }
+[data-step="4"] { --n: 3; }
+[data-step="5"] { --n: 4; }
+[data-step="6"] { --n: 5; }
+[data-step="7"] { --n: 6; }
+[data-step="8"] { --n: 7; }
+[data-step="9"] { --n: 8; }
+[data-step="10"] { --n: 9; }
+
+.scene,
+.scene-play {
+  --step-ms: 260ms;
+  --d: 0ms;
+}
+
+[data-step] {
+  --d: calc(var(--base, 0ms) + var(--n, 0) * var(--step-ms, 260ms));   /* --base: a card's own offset inside a row of scenes */
+}
+
+.scene.reveal-pending,
+.scene.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.lp {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.5;
+  stroke-dashoffset: 0;
+}
+
+.scene.reveal-pending [data-step] {
+  opacity: 0;
+}
+
+.scene.reveal-pending .lp {
+  opacity: 1;
+  stroke-dashoffset: 1;
+}
+
+.scene-play [data-step],
+.scene.is-revealed [data-step] {
+  animation: scene-in var(--motion-cinematic) var(--ease-settle) var(--d, 0ms) 1 backwards;
+}
+
+.scene-play .lp[data-step],
+.scene.is-revealed .lp[data-step] {
+  animation: lp-draw var(--lp-ms, 1500ms) var(--ease-glide) var(--d, 0ms) 1 backwards;
+}
+
+.scene-play .lp-head[data-step],
+.scene.is-revealed .lp-head[data-step] {
+  animation: scene-fade var(--motion-reveal) var(--ease-standard) var(--d, 0ms) 1 backwards;
+}
+
+@keyframes scene-fade {
+  from { opacity: 0; }
+}
+
+@keyframes scene-in {
+  from { opacity: 0; transform: translate3d(0, var(--rise, 0.9rem), 0) scale(var(--scale, 0.985)); }
+}
+
+@keyframes lp-draw {
+  from { stroke-dashoffset: 1; }
+}
+
+@media (max-width: 759px) {
+  /* phones: one thing moves at a time: each step is as long as the gap before the next (no overlapping motion) */
+  .scene,
+  .scene-play {
+    --step-ms: 440ms;
+    --lp-ms: 440ms;
+  }
+
+  .scene-play [data-step],
+  .scene.is-revealed [data-step] {
+    animation-duration: 420ms;
+  }
+
+  .scene-play .lp[data-step],
+  .scene.is-revealed .lp[data-step] {
+    animation-duration: 440ms;
+  }
+
+  .scene-play .lp-head[data-step],
+  .scene.is-revealed .lp-head[data-step] {
+    animation-duration: 420ms;
+  }
+}
+
+/* ---- the arrival light: one soft violet pass behind the hero's content when a page opens ---------------- */
+.hero::after,
+.page-hero:not(.ads-hero)::after {
+  content: "";
+  position: absolute;
+  inset: -10% -30%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(104deg, transparent 42%, rgb(190 180 245 / 0.36) 50%, transparent 58%);
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: light-sweep var(--motion-hero) var(--ease-glide) 80ms 1 both;
+}
+
+/* ---- the portal exit: a quick, soft hand-off on the way to the Light Astra Ads portal ----------------------
+   cinematic.js adds the class on a plain click and never intercepts it: the page lifts and fades while a warm light
+   rises over it (180 ms), then the browser navigates as usual. */
+html.is-portal-exit main {
+  opacity: 0;
+  transform: translateY(-0.4rem) scale(0.985);
+  transition: opacity 180ms var(--ease-standard), transform 180ms var(--ease-standard);
+}
+
+html.is-portal-exit::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 40%, rgb(255 253 247 / 0.9), rgb(222 216 250 / 0.55) 70%, rgb(222 216 250 / 0.3));
+  animation: portal-light 180ms var(--ease-standard) both;
+}
+
+@keyframes portal-light {
+  from { opacity: 0; }
+}
+
+/* ---- page transitions: cross-document View Transitions, progressive enhancement ----------------------------
+   Same-site navigation, where the browser supports it, plays about 300 ms: the new page settles in over the old one
+   (a short crossfade with a depth shift: the new page arrives a little larger and lower and settles forward, then the hero's one violet light pass crosses it; the old page stays put underneath, so there is no double image of the page; the header is not a named group, so its navigation underlines simply cross-fade with everything else), and each page's single h1 (named page-title)
+   morphs from the heading, or the navigation link, that was clicked into the destination heading.
+   The header is deliberately never named: it holds the fixed phone menu sheet, and a named element becomes the
+   containing block of its fixed descendants. Not offered at all under reduced motion; elsewhere navigation is an ordinary
+   page load. Back/forward and the back/forward cache are untouched. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  h1 {
+    view-transition-name: page-title;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-in 300ms var(--ease-settle) both;
+  }
+
+  ::view-transition-group(page-title) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  ::view-transition-old(page-title),
+  ::view-transition-new(page-title) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(page-title) {
+    animation: vt-heading-out 140ms var(--ease-standard) both;
+  }
+
+  ::view-transition-new(page-title) {
+    animation: vt-heading-in 220ms var(--ease-settle) 80ms both;
+  }
+
+  /* the depth shift: the new page arrives a little larger and lower and settles forward over the old one (under 1% and half a rem:
+     the old page stays put, opaque, underneath, so there is never a second copy of the page and no edge is uncovered) */
+  @keyframes vt-in {
+    from { opacity: 0; transform: translateY(0.5rem) scale(1.006); }
+  }
+
+  @keyframes vt-heading-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes vt-heading-in {
+    from { opacity: 0; }
+  }
+
+  html[data-fx="off"]::view-transition-group(*),
+  html[data-fx="off"]::view-transition-old(*),
+  html[data-fx="off"]::view-transition-new(*) {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
 }
 
 /* ---- reduced motion and the site switch: every decorative motion stops ------------------- */
@@ -249,18 +625,89 @@ html[data-fx="lite"] .milk__field {
     animation: none;
   }
 
-  .jewel__halo {
+  /* The motion system: no scripted state, no entrance, no sweep, no drift; everything sits in its settled state. */
+  .stagger-group > *,
+  .dashboard-reveal [data-layer],
+  .light-sweep::after,
+  .hero-play,
+  .hero-play *,
+  .scene-play [data-step],
+  .scene [data-step],
+  .lp,
+  .hero::after,
+  .page-hero::after,
+  .rule-draw::after,
+  .words .w {
+    animation: none !important;
+  }
+
+  .words.reveal-pending .w {
     opacity: 1;
+  }
+
+  .light-sweep::after,
+  .hero::after,
+  .page-hero::after,
+  html.is-portal-exit::after {
+    display: none;
+  }
+
+  .scene.reveal-pending [data-step] {
+    opacity: 1;
+  }
+
+  .scene.reveal-pending .lp {
+    stroke-dashoffset: 0;
+  }
+
+  .cinematic-image[data-cine="mask"] > * {
+    clip-path: none;
   }
 }
 
-html[data-fx="off"] .milk__field,
-html[data-fx="off"] .jewel__float,
-html[data-fx="off"] .jewel__halo,
-html[data-fx="off"] .jewel__ring,
-html[data-fx="off"] .twinkle,
 html[data-fx="off"] .enter,
 html[data-fx="off"] .enter--jewel {
+  animation: none;
+}
+
+html[data-fx="off"] .stagger-group > *,
+html[data-fx="off"] .dashboard-reveal [data-layer],
+html[data-fx="off"] .light-sweep::after,
+html[data-fx="off"] .hero-play,
+html[data-fx="off"] .hero-play *,
+html[data-fx="off"] .scene-play [data-step],
+html[data-fx="off"] .scene [data-step],
+html[data-fx="off"] .lp,
+html[data-fx="off"] .hero::after,
+html[data-fx="off"] .page-hero::after,
+html[data-fx="off"] .rule-draw::after,
+html[data-fx="off"] .words .w {
+  animation: none;
+}
+
+html[data-fx="off"] .words.reveal-pending .w {
+  opacity: 1;
+}
+
+html[data-fx="off"] .light-sweep::after,
+html[data-fx="off"] .hero::after,
+html[data-fx="off"] .page-hero::after,
+html[data-fx="off"].is-portal-exit::after {
+  display: none;
+}
+
+html[data-fx="off"] .scene.reveal-pending [data-step] {
+  opacity: 1;
+}
+
+html[data-fx="off"] .scene.reveal-pending .lp {
+  stroke-dashoffset: 0;
+}
+
+/* a scene already playing when the switch is thrown stops too (these must out-rank the playing rules, which carry one more class) */
+html[data-fx="off"] .scene.is-revealed [data-step],
+html[data-fx="off"] .scene.is-revealed .lp[data-step],
+html[data-fx="off"] .scene.is-revealed .lp-head[data-step] {
   animation: none;
 }
 
